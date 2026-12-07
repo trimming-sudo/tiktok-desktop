@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Linux packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Check sources
+        run: |
+          node --check electron/main.js
+          node --check electron/preload.js
+
+      - name: Build AppImage and deb
+        run: npm run dist
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-desktop-linux
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+          retention-days: 7

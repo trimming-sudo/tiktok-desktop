@@ -1,0 +1,87 @@
+{
+  "name": "tiktok-desktop",
+  "productName": "TikTok",
+  "version": "1.0.0",
+  "description": "Неофициальный настольный клиент TikTok для Linux",
+  "homepage": "https://github.com/trimming-sudo/tiktok-desktop",
+  "desktopName": "tiktok-desktop.desktop",
+  "main": "electron/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "trimming-sudo",
+    "email": "trimminglover@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trimming-sudo/tiktok-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/trimming-sudo/tiktok-desktop/issues"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icons": "bash scripts/make-icons.sh",
+    "pack": "npm run icons && electron-builder --dir",
+    "dist": "npm run icons && electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.tiktokdesktop",
+    "productName": "TikTok",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "error.html",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icons",
+      "category": "AudioVideo",
+      "executableName": "tiktok-desktop",
+      "syncDesktopName": true,
+      "synopsis": "TikTok в отдельном приложении",
+      "description": "Неофициальный настольный клиент TikTok для Linux: вертикальная лента, вход в аккаунт и сохранение сессии.",
+      "maintainer": "trimming-sudo <trimminglover@gmail.com>",
+      "desktop": {
+        "entry": {
+          "Name": "TikTok",
+          "Comment": "Неофициальный клиент TikTok",
+          "StartupWMClass": "TikTok",
+          "Categories": "AudioVideo;Video;"
+        }
+      }
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    }
+  }
+}

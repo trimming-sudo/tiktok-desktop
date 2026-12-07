@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';"
+    />
+    <title>TikTok — нет соединения</title>
+    <style>
+      :root {
+        --cyan: #25f4ee;
+        --pink: #fe2c55;
+        --text: #f5f5f7;
+        --muted: #8f8f98;
+        --surface: #141417;
+        --stroke: rgba(255, 255, 255, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #000;
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -30%;
+        background:
+          radial-gradient(38% 32% at 30% 28%, rgba(37, 244, 238, 0.13), transparent 70%),
+          radial-gradient(40% 34% at 70% 72%, rgba(254, 44, 85, 0.15), transparent 70%);
+        filter: blur(30px);
+        animation: drift 16s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      @keyframes drift {
+        from {
+          transform: translate3d(-2%, -1%, 0) scale(1);
+        }
+        to {
+          transform: translate3d(2%, 2%, 0) scale(1.06);
+        }
+      }
+
+      .card {
+        position: relative;
+        width: min(440px, 100%);
+        padding: 40px 36px 32px;
+        border: 1px solid var(--stroke);
+        border-radius: 24px;
+        background: linear-gradient(180deg, rgba(28, 28, 33, 0.92), rgba(18, 18, 21, 0.96));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+        text-align: center;
+      }
+
+      .logo {
+        width: 82px;
+        height: 82px;
+        margin: 0 auto 22px;
+        display: grid;
+        place-items: center;
+        border-radius: 22px;
+        background: #000;
+        border: 1px solid var(--stroke);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+
+      .gradient {
+        background: linear-gradient(90deg, var(--cyan), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .details {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border: 1px solid var(--stroke);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        color: #6f6f79;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        word-break: break-word;
+      }
+
+      .details:empty {
+        display: none;
+      }
+
+      .actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 12px;
+        padding: 13px 18px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+        background: transparent;
+        cursor: pointer;
+        transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease;
+      }
+
+      button:active {
+        transform: scale(0.985);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 2px;
+      }
+
+      .primary {
+        background: linear-gradient(92deg, var(--pink), #ff4d6d);
+        box-shadow: 0 10px 28px rgba(254, 44, 85, 0.28);
+      }
+
+      .primary:hover {
+        background: linear-gradient(92deg, #ff3d63, #ff607c);
+      }
+
+      .ghost {
+        border: 1px solid var(--stroke);
+        color: #c9c9d1;
+      }
+
+      .ghost:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .status {
+        min-height: 18px;
+        margin-top: 16px;
+        font-size: 12.5px;
+        color: var(--cyan);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .status.visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="logo" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 512 512">
+          <g>
+            <circle cx="196" cy="352" r="62" fill="#25f4ee" />
+            <rect x="236" y="120" width="44" height="240" rx="22" fill="#25f4ee" />
+            <path d="M236 120 C 320 120 356 170 356 240 C 330 205 296 186 236 182 Z" fill="#25f4ee" />
+          </g>
+          <g transform="translate(10 -6)">
+            <circle cx="196" cy="352" r="62" fill="#fe2c55" />
+            <rect x="236" y="120" width="44" height="240" rx="22" fill="#fe2c55" />
+            <path d="M236 120 C 320 120 356 170 356 240 C 330 205 296 186 236 182 Z" fill="#fe2c55" />
+          </g>
+          <g>
+            <circle cx="196" cy="352" r="62" fill="#fff" />
+            <rect x="236" y="120" width="44" height="240" rx="22" fill="#fff" />
+            <path d="M236 120 C 320 120 356 170 356 240 C 330 205 296 186 236 182 Z" fill="#fff" />
+          </g>
+        </svg>
+      </div>
+
+      <h1>Нет соединения с <span class="gradient">TikTok</span></h1>
+      <p>
+        Проверьте интернет — как только сеть вернётся, приложение попробует
+        загрузиться само.
+      </p>
+
+      <div class="details" id="details"></div>
+
+      <div class="actions">
+        <button class="primary" id="retry" type="button">Повторить</button>
+        <button class="ghost" id="browser" type="button">Открыть в браузере</button>
+      </div>
+
+      <div class="status" id="status">Сеть восстановлена, перезагружаю…</div>
+    </main>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var code = params.get('code') || '';
+        var desc = params.get('desc') || '';
+        var details = document.getElementById('details');
+        var status = document.getElementById('status');
+
+        details.textContent = desc ? desc + (code ? ' (' + code + ')' : '') : '';
+
+        function retry() {
+          if (window.tiktokDesktop) {
+            window.tiktokDesktop.retry();
+          } else {
+            location.href = 'https://www.tiktok.com/';
+          }
+        }
+
+        function openInBrowser() {
+          var url = 'https://www.tiktok.com/';
+          if (window.tiktokDesktop) {
+            window.tiktokDesktop.openExternal(url);
+          } else {
+            window.open(url, '_blank', 'noopener');
+          }
+        }
+
+        document.getElementById('retry').addEventListener('click', retry);
+        document.getElementById('browser').addEventListener('click', openInBrowser);
+
+        window.addEventListener('online', function () {
+          status.classList.add('visible');
+          setTimeout(retry, 700);
+        });
+
+        if (navigator.onLine === false) {
+          status.textContent = 'Ожидаю подключение к сети…';
+          status.classList.add('visible');
+        }
+      })();
+    </script>
+  </body>
+</html>
