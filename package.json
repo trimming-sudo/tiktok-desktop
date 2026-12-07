@@ -1,7 +1,7 @@
 {
   "name": "tiktok-desktop",
   "productName": "TikTok",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Неофициальный настольный клиент TikTok для Linux",
   "homepage": "https://github.com/trimming-sudo/tiktok-desktop",
   "desktopName": "tiktok-desktop.desktop",
@@ -39,6 +39,7 @@
     "files": [
       "electron/**/*",
       "error.html",
+      "splash.html",
       "assets/icon.png",
       "package.json"
     ],
@@ -47,11 +48,15 @@
       "target": [
         {
           "target": "AppImage",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "deb",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icons",

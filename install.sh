@@ -16,7 +16,7 @@ if [ "${SKIP_BUILD:-0}" != "1" ]; then
   npm run dist
 fi
 
-APPIMAGE="$(ls -1 dist/*.AppImage | head -n 1)"
+APPIMAGE="$(ls -1t dist/*.AppImage | head -n 1)"
 BIN_DIR="${HOME}/.local/bin"
 DESKTOP_DIR="${HOME}/.local/share/applications"
 ICON_DIR="${HOME}/.local/share/icons/hicolor/512x512/apps"
